@@ -1,0 +1,28 @@
+{"status":"ok","version":"1.0.0","topic":"52"}{"time":"2026-12-25T20:07:36.641Z","id":"54d6c99f-f956-4fc4-9cd5-9ad4f5b5bddc","event":"queued"}
+{"id":"54d6c99f-f956-4fc4-9cd5-9ad4f5b5bddc","state":"queued"}{"time":"2026-12-25T20:07:36.647Z","id":"ac1bed80-bd57-4677-bc17-d872af37762f","event":"queued"}
+{"id":"ac1bed80-bd57-4677-bc17-d872af37762f","state":"queued"}{"time":"2026-12-25T20:07:36.654Z","id":"44ea60bd-7253-43c4-8afa-e719698f60b5","event":"queued"}
+{"id":"44ea60bd-7253-43c4-8afa-e719698f60b5","state":"queued"}{"time":"2026-12-25T20:07:36.659Z","id":"31b39e08-0b19-4565-9792-788ee4cb2e2a","event":"queued"}
+{"id":"31b39e08-0b19-4565-9792-788ee4cb2e2a","state":"queued"}{"time":"2026-12-25T20:07:36.858Z","id":"54d6c99f-f956-4fc4-9cd5-9ad4f5b5bddc","event":"running","pid":2732571}
+{"time":"2026-12-25T20:07:38.889Z","id":"54d6c99f-f956-4fc4-9cd5-9ad4f5b5bddc","event":"failed","error":{"code":"invalid_puzzle","message":"Повтор цифры 3 в строке №1"}}
+{"time":"2026-12-25T20:07:39.061Z","id":"ac1bed80-bd57-4677-bc17-d872af37762f","event":"running","pid":2732581}
+{"time":"2026-12-25T20:07:41.091Z","id":"ac1bed80-bd57-4677-bc17-d872af37762f","event":"succeeded","error":null}
+{"time":"2026-12-25T20:07:41.264Z","id":"44ea60bd-7253-43c4-8afa-e719698f60b5","event":"running","pid":2732628}
+{"time":"2026-12-25T20:07:43.294Z","id":"44ea60bd-7253-43c4-8afa-e719698f60b5","event":"succeeded","error":null}
+{"time":"2026-12-25T20:07:43.466Z","id":"31b39e08-0b19-4565-9792-788ee4cb2e2a","event":"running","pid":2732698}
+{"time":"2026-12-25T20:07:45.500Z","id":"31b39e08-0b19-4565-9792-788ee4cb2e2a","event":"succeeded","error":null}
+{"time":"2026-12-25T20:07:46.678Z","id":"a5660501-a4e2-4c3a-9c18-f51113937910","event":"queued"}
+{"id":"a5660501-a4e2-4c3a-9c18-f51113937910","state":"queued"}{"time":"2026-12-25T20:07:46.685Z","id":"61ab638d-8000-42f5-9e11-be9418030390","event":"queued"}
+{"id":"61ab638d-8000-42f5-9e11-be9418030390","state":"queued"}{"time":"2026-12-25T20:07:46.691Z","id":"17b1d170-accb-4739-bbda-d40031a5aa59","event":"queued"}
+{"id":"17b1d170-accb-4739-bbda-d40031a5aa59","state":"queued"}{"time":"2026-12-25T20:07:46.698Z","id":"c7c79897-3b89-4464-84bd-1a3f699e3b54","event":"queued"}
+{"id":"c7c79897-3b89-4464-84bd-1a3f699e3b54","state":"queued"}{"time":"2026-12-25T20:07:46.901Z","id":"a5660501-a4e2-4c3a-9c18-f51113937910","event":"running","pid":2732899}
+{"time":"2026-12-25T20:07:46.902Z","id":"61ab638d-8000-42f5-9e11-be9418030390","event":"running","pid":2732900}
+{"time":"2026-12-25T20:07:48.932Z","id":"a5660501-a4e2-4c3a-9c18-f51113937910","event":"failed","error":{"code":"invalid_puzzle","message":"Повтор цифры 3 в строке №1"}}
+{"time":"2026-12-25T20:07:48.932Z","id":"61ab638d-8000-42f5-9e11-be9418030390","event":"succeeded","error":null}
+{"time":"2026-12-25T20:07:49.102Z","id":"17b1d170-accb-4739-bbda-d40031a5aa59","event":"running","pid":2732967}
+{"time":"2026-12-25T20:07:49.103Z","id":"c7c79897-3b89-4464-84bd-1a3f699e3b54","event":"running","pid":2732968}
+{"time":"2026-12-25T20:07:51.132Z","id":"c7c79897-3b89-4464-84bd-1a3f699e3b54","event":"succeeded","error":null}
+{"time":"2026-12-25T20:07:51.132Z","id":"17b1d170-accb-4739-bbda-d40031a5aa59","event":"succeeded","error":null}
+{"time":"2026-12-25T20:07:51.769Z","id":"107bab22-07db-476b-9d50-66f183391707","event":"queued"}
+{"time":"2026-12-25T20:07:51.935Z","id":"107bab22-07db-476b-9d50-66f183391707","event":"running","pid":2733104}
+{"time":"2026-12-25T20:07:51.961Z","id":"107bab22-07db-476b-9d50-66f183391707","event":"succeeded","error":null}
+transport_passed_semantic_review_required: /home/u1ug/Documents/uniq/osbs_coursework/project52/evidence/http/report.json

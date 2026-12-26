@@ -1,0 +1,19 @@
+Invalid params HTTP 400
+{"time":"2026-12-25T20:08:25.815Z","id":"4a030da6-73a7-48d1-bf9c-5e11e627496f","event":"queued"}
+{"time":"2026-12-25T20:08:25.843Z","id":"b2cfd7a4-4f09-4229-b17d-9efbbd74d4ed","event":"queued"}
+2026-12-25T20:08:25.887Z 4a030da6-73a7-48d1-bf9c-5e11e627496f queued null
+{"time":"2026-12-25T20:08:26.120Z","id":"4a030da6-73a7-48d1-bf9c-5e11e627496f","event":"running","pid":2734073}
+2026-12-25T20:08:26.514Z 4a030da6-73a7-48d1-bf9c-5e11e627496f running null
+2026-12-25T20:08:26.543Z b2cfd7a4-4f09-4229-b17d-9efbbd74d4ed queued null
+recovery.sh: line 32: 2734037 Killed                     TEST_DELAY_MS=2000 node worker.mjs
+{"time":"2026-12-25T20:08:29.076Z","id":"4a030da6-73a7-48d1-bf9c-5e11e627496f","event":"failed","error":{"code":"interrupted","message":"Обработчик был остановлен"}}
+{"time":"2026-12-25T20:08:29.279Z","id":"b2cfd7a4-4f09-4229-b17d-9efbbd74d4ed","event":"running","pid":2734150}
+2026-12-25T20:08:29.675Z 4a030da6-73a7-48d1-bf9c-5e11e627496f failed { code: 'interrupted', message: 'Обработчик был остановлен' }
+2026-12-25T20:08:29.700Z b2cfd7a4-4f09-4229-b17d-9efbbd74d4ed running null
+2026-12-25T20:08:30.333Z b2cfd7a4-4f09-4229-b17d-9efbbd74d4ed running null
+{"time":"2026-12-25T20:08:31.308Z","id":"b2cfd7a4-4f09-4229-b17d-9efbbd74d4ed","event":"succeeded","error":null}
+2026-12-25T20:08:32.360Z b2cfd7a4-4f09-4229-b17d-9efbbd74d4ed succeeded null
+{"time":"2026-12-25T20:08:32.376Z","id":"641ed353-967b-4786-8d96-c2399dd8e32b","event":"queued"}
+{"time":"2026-12-25T20:08:32.592Z","id":"641ed353-967b-4786-8d96-c2399dd8e32b","event":"running","pid":2734339}
+{"time":"2026-12-25T20:08:32.694Z","id":"641ed353-967b-4786-8d96-c2399dd8e32b","event":"failed","error":{"code":"timeout","message":"Истекло время расчёта"}}
+2026-12-25T20:08:33.411Z 641ed353-967b-4786-8d96-c2399dd8e32b failed { code: 'timeout', message: 'Истекло время расчёта' }

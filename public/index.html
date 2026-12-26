@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Судоку · Проверка и решение</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f1f5f4;color:#142f34;font:16px/1.5 system-ui;margin:0}
+main{max-width:980px;margin:auto;padding:5vh 20px}
+header{display:flex;justify-content:space-between;color:#116c60;font-weight:700}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.1;letter-spacing:-.04em;margin-bottom:12px}
+p,small{color:#52696d}
+form,article{background:white;border:1px solid #d6e1de;border-radius:16px;padding:24px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+label{font-weight:bold;min-width:0}
+small,input{display:block;font-weight:400}
+input{width:100%;margin:16px 0 8px}
+button,input::file-selector-button{border:0;border-radius:8px;padding:12px 16px;cursor:pointer;background:#e6f4f0;color:#116c60;font-weight:bold}
+button{background:#09695e;color:white;font-size:16px;margin-top:16px}
+button:hover{background:#164a45}
+h2{margin-top:38px}
+article{overflow-wrap:anywhere}
+a{color:#09695e;display:inline-block;margin:10px 20px 0 0}
+output,.failed{color:#aa371e}
+.succeeded{color:#087354}
+code{display:block;margin:6px 0}
+
+.board{display:grid;grid-template-columns:repeat(9,1fr);max-width:360px;border:2px solid;margin:14px 0}
+.board span{display:grid;place-items:center;aspect-ratio:1;border:1px solid #d6e1de;font-weight:bold}
+.board span:nth-child(3n):not(:nth-child(9n)){border-right:2px solid #142f34}
+.board span:nth-child(n+19):nth-child(-n+27),.board span:nth-child(n+46):nth-child(-n+54){border-bottom:2px solid #142f34}
+.filled{background:#d6f6ed;color:#006252}
+output{color:#09695e;overflow-wrap:anywhere}
+</style>
+<main>
+<header><span>▦ Судоку</span><span>ОСБС / 52</span></header>
+<h1>Проверка и решение судоку</h1>
+<p>Загрузите текстовый файл в UTF-8. В каждой из 9 строк должно быть 9 цифр без пробелов. Пустые клетки обозначьте нулём.</p>
+<form>
+<label>Поле 9 × 9 · до 10 МиБ<input type=file name=files required></label>
+<button>Решить →</button> <output></output>
+</form>
+<h2>Последние задания</h2>
+<section>Загрузка…</section>
+</main>
+<script>
+const form=document.querySelector('form'), list=document.querySelector('section')
+const states={queued:'В очереди',running:'Идёт расчёт',failed:'Ошибка',succeeded:'Готово'}
+function element(tag,text){
+  const node=document.createElement(tag)
+  node.textContent=text
+  return node
+}
+const labels={none:'Решений нет',unique:'Единственное решение',multiple:'Несколько решений · показано одно'}
+async function showBoard(card,url){
+  try{
+    const {classification,puzzle,solution}=await (await fetch(url)).json()
+    const board=element('div','')
+    board.className='board'
+    puzzle.forEach((row,r)=>[...row].forEach((digit,c)=>{
+      const empty=digit==='0'
+      const cell=element('span',empty?(solution?.[r][c]??'·'):digit)
+      if(empty) cell.className='filled'
+      cell.title=empty?'В исходном файле пусто':'Исходная цифра'
+      board.append(cell)
+    }))
+    card.append(element('h3',labels[classification]),board,
+      element('small',solution?'Белые клетки — исходные цифры, зелёные — найденные.':'Точки обозначают пустые клетки.'))
+  }catch{card.append(element('p','Не удалось загрузить отчёт.'))}
+}
+let previous=''
+async function refresh(){
+  try{
+    const {jobs}=await (await fetch('/api/jobs')).json()
+    const snapshot=JSON.stringify(jobs)
+    if(snapshot===previous) return
+    previous=snapshot
+    list.replaceChildren(...jobs.map(job=>{
+      const card=element('article','')
+      const status=element('strong',states[job.state])
+      status.className=job.state
+      card.append(status,element('code',job.id),element('small',job.createdAt.replace('T',' ').replace('Z',' UTC')+' · '+job.files.map(f=>f.name).join(' / ')))
+      if(job.error) card.append(element('div',job.error.code+" · "+job.error.message))
+      for(const file of job.results){
+        const link=element('a','↓ '+file.name+' · '+file.size+' Б')
+        link.href=file.url
+        card.append(link)
+      }
+      if(job.state==='succeeded') showBoard(card,job.results[0].url)
+      return card
+    }))
+    if(!jobs.length) list.textContent='Заданий пока нет'
+  }catch{previous="";list.textContent='Связь с сервером потеряна. Повторяем запрос…'}
+}
+form.onsubmit=async e=>{
+  e.preventDefault()
+  const data=new FormData(form)
+  data.set('params','{}')
+  form.querySelector('button').disabled=true
+  try{
+    const response=await fetch('/api/jobs',{method:'POST',body:data})
+    const result=await response.json()
+    form.querySelector('output').textContent=response.ok?'Принято • '+result.id:result.message
+    refresh()
+  }catch{form.querySelector('output').textContent='Ошибка отправки. Проверьте соединение и размер файлов.'}
+  finally{form.querySelector('button').disabled=false}
+}
+refresh()
+setInterval(refresh,2000)
+</script>
+</html>
